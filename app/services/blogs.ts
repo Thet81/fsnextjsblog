@@ -1,6 +1,6 @@
 
 type Blogs = {
-    id : number,
+    id ?: number
     title : string,
     author : string,
     url : string,
