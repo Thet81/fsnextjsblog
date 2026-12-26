@@ -1,9 +1,11 @@
 
+import { addNewBlog } from "@/app/actions/blogs"
+
 const NewNote = () => {
     return (
         <div>
             <h2>New Blog</h2>
-            <form action="">
+            <form action={addNewBlog}>
                 <div>
                     <label>
                         title 

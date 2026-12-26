@@ -35,6 +35,14 @@ export const addBlog = ({title,author,url,likes} : Blogs) => {
     blogs.push({id : id ++,title,author,url,likes})
 }
 
-export const getBlogById = (id : number) => {
-    return blogs.find( blog => blog.id === id)
+const getById = (id) => {
+    return blogs.find(blog => blog.id === id)
+}
+export const getBlogById =  (id : number) => {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            const blog = getById(id)
+            resolve(blog)
+        },2000)
+    })
 }

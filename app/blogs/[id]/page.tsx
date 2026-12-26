@@ -1,21 +1,33 @@
 
 import { notFound } from "next/navigation";
 import { getBlogById } from "@/app/services/blogs";
+import { Suspense } from "react";
 
-const Blog = async ({params} : {params : Promise<{id : string}>}) => {
+
+const BlogContent = ({params} : {params : Promise<{ id : string }>}) => {
+    return (
+        <Suspense fallback={<p>Loading....</p>}>
+            <BlogPage params={params}/>
+        </Suspense>
+    )
+}
+const BlogPage = async ({params}: {params : Promise<{id : string}>}) => {
     const {id} = await params
-
-    const blog = getBlogById(Number(id))
+    const blog = await getBlogById(Number(id))
 
     if (!blog) {
         notFound()
     }
 
     return (
-        <div>
-            {blog.title}
-        </div>
+       <div>
+        {blog.title}
+        {" "}
+        by
+        {" "}
+        {blog.author}
+       </div>
     )
 }
 
-export default Blog
+export default BlogContent

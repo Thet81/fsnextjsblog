@@ -1,7 +1,9 @@
 "use server"
 import { addBlog } from "../services/blogs"
+import { redirect } from "next/navigation"
+import { revalidatePath } from "next/cache"
 
-export const addNewBlog = (formData : FormData) => {
+export const addNewBlog = async (formData : FormData) => {
     const title = formData.get("title") as string
     const author = formData.get("author") as string
     const likes : number = 0
@@ -13,4 +15,6 @@ export const addNewBlog = (formData : FormData) => {
         url
     }
     addBlog(newBlog)
+    revalidatePath("/blogs")
+    redirect("/blogs")
 }
