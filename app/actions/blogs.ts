@@ -1,5 +1,5 @@
 "use server"
-import { addBlog } from "../services/blogs"
+import { addBlog,giveLike } from "../services/blogs"
 import { redirect } from "next/navigation"
 import { revalidatePath } from "next/cache"
 
@@ -17,4 +17,11 @@ export const addNewBlog = async (formData : FormData) => {
     addBlog(newBlog)
     revalidatePath("/blogs")
     redirect("/blogs")
+}
+
+export const giveLikeById = async (formData : FormData) => {
+    const id = Number(formData.get("id"))
+    giveLike(id)
+    revalidatePath(`/blogs/${id}`)
+    revalidatePath("/blogs")
 }

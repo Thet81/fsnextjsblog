@@ -2,7 +2,7 @@
 import { notFound } from "next/navigation";
 import { getBlogById } from "@/app/services/blogs";
 import { Suspense } from "react";
-
+import { giveLikeById } from "@/app/actions/blogs";
 
 const BlogContent = ({params} : {params : Promise<{ id : string }>}) => {
     return (
@@ -21,11 +21,14 @@ const BlogPage = async ({params}: {params : Promise<{id : string}>}) => {
 
     return (
        <div>
-        {blog.title}
-        {" "}
-        by
-        {" "}
-        {blog.author}
+        <h3>{blog.title} by <em>{blog.author}</em></h3>
+        <p>Likes {blog.likes}</p>
+        <form action={giveLikeById}>
+            <input type="hidden" value={blog.id} name="id"/>
+            <button type="submit">
+                Like
+            </button>
+        </form>
        </div>
     )
 }

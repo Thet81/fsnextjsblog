@@ -46,3 +46,8 @@ export const getBlogById =  (id : number) => {
         },2000)
     })
 }
+
+export const giveLike = (id) => {
+    const blog = blogs.find(blog => blog.id === id);
+    blog.likes = blog?.likes + 1
+}
