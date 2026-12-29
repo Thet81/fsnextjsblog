@@ -25,3 +25,8 @@ export const giveLikeById = async (formData : FormData) => {
     revalidatePath(`/blogs/${id}`)
     revalidatePath("/blogs")
 }
+
+export const getSearchTerm = async (formData : FormData) => {
+    const searchTerm = formData.get("term")
+    redirect(`/blogs?search=${searchTerm}`)
+}
